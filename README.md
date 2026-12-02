@@ -3,9 +3,9 @@
 Herramienta integrada en el **Editor de Unity** para el diseño colaborativo (Iniciativa Mixta) de niveles de **plataformas 2D**, combinando **Wave Function Collapse (WFC)**, **Cadenas de Markov 2D**, edición manual en Scene View, protección de zonas, regeneración parcial persistente y optimización guiada por heurísticas.
 
 ## Integrantes
-- *(Agregar nombres del equipo)*
-
----
+- Rodrigo Díaz.
+- Félix Fuentes.
+- Ignacio Alfaro.
 
 ## 1. Dominio y Representación
 
@@ -30,8 +30,6 @@ Los recursos visuales (`TileBase`) y las matrices de entrenamiento (`TrainingMap
 ### Representación alternativa (análisis de diseño)
 Una representación alternativa viable para plataformas 2D es un **grafo de patrones/segmentos (chunks) o grafo de plataformas** (nodos con posición, ancho y tipo de plataforma conectados por aristas de salto alcanzable). Esa representación facilita garantizar la jugabilidad de forma constructiva, pero reduce la granularidad de edición celda a celda; por ello se optó por una matriz de tiles con verificación BFS.
 
----
-
 ## 2. Técnicas de PCG Implementadas
 
 ### Wave Function Collapse (`WFCModel` + `WFCGenerator`)
@@ -45,8 +43,6 @@ Una representación alternativa viable para plataformas 2D es un **grafo de patr
 - **Contexto y bordes**: aprende probabilidades condicionales $P(t \mid \text{Oeste}, \text{Sur})$ con tokens explícitos de borde (`BORDER_WEST`, `BORDER_SOUTH`, `BORDER_EAST`, `BORDER_NORTH`) y **backoff jerárquico** (2D $\rightarrow$ 1D Oeste/Sur $\rightarrow$ Unigrama con suavizado de Laplace).
 - **Integración con regeneración parcial**: al regenerar una subregión rodeada de celdas fijas, pondera las probabilidades candidatas mediante condicionamiento hacia adelante $P(\text{Este} \mid t)$ y $P(\text{Norte} \mid t)$ para suavizar las costuras y respeta estrictamente las celdas protegidas.
 
----
-
 ## 3. Heurísticas y Optimización Efectiva
 
 El sistema evalúa cada mapa mediante tres heurísticas cuantificables normalizadas en $[0, 1]$, combinadas por suma ponderada configurable:
@@ -56,8 +52,6 @@ El sistema evalúa cada mapa mediante tres heurísticas cuantificables normaliza
 3. **H3 — Balance de Terreno y Recompensas (`balanceRewardScore`)**: mide el equilibrio aire/terreno y la proporción de monedas colocadas en posiciones realmente alcanzables desde el recorrido del jugador.
 
 Al presionar **Proponer y Optimizar**, la herramienta genera $N$ alternativas sobre el mapa o región seleccionada, las evalúa, las ordena por puntaje y muestra la tabla comparativa **Antes vs. Después ($\Delta$)** para que el diseñador previsualice las mejores opciones en el Tilemap y decida **Aceptar** o **Rechazar**.
-
----
 
 ## 4. Instalación y Uso en Unity
 
@@ -73,11 +67,4 @@ Al presionar **Proponer y Optimizar**, la herramienta genera $N$ alternativas so
    - Presionar **Proponer y Optimizar** con WFC o Markov, comparar las métricas **Antes vs. Después** y hacer clic en **Aceptar** o **Rechazar**.
    - Para cambiar recursos visuales o matrices sin tocar código: arrastrar `Palette_Caverna` al campo **Paleta de Tiles** o reemplazar el asset en **Mapas de Entrenamiento** y presionar **Entrenar Modelos**.
 
----
 
-## 5. Capturas Comparativas del Proceso de Refinamiento
-*(Agregar aquí las capturas de su demostración antes de entregar)*
-- `docs/01_mapa_inicial_wfc.png` — Mapa inicial generado con WFC.
-- `docs/02_edicion_manual_y_proteccion.png` — Edición manual y selección de región parcial.
-- `docs/03_comparativa_heuristica_markov.png` — Propuesta optimizada con tabla Antes vs. Después.
-- `docs/04_cambio_paleta_y_entrenamiento.png` — Cambio de paleta visual (`Palette_Caverna`) sin modificar scripts.
