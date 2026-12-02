@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8081d2f7a87a06646a4d8988526a834a, type: 3}
+  m_Name: Palette_Pradera
+  m_EditorClassIdentifier: 
+  paletteName: "Pradera Cl\xE1sica"
+  tiles:
+  - id: 0
+    displayName: Aire
+    symbol: .
+    category: 0
+    tileAsset: {fileID: 0}
+    editorColor: {r: 0.65, g: 0.85, b: 1, a: 1}
+  - id: 1
+    displayName: Suelo
+    symbol: '#'
+    category: 1
+    tileAsset: {fileID: 11400000, guid: 31dcc6db979e2e34ea6166735a69953d, type: 2}
+    editorColor: {r: 0.24, g: 0.72, b: 0.25, a: 1}
+  - id: 2
+    displayName: Plataforma
+    symbol: =
+    category: 2
+    tileAsset: {fileID: 11400000, guid: cb27e4efa1e96ac4594c718220d37453, type: 2}
+    editorColor: {r: 0.76, g: 0.54, b: 0.28, a: 1}
+  - id: 3
+    displayName: Pinchos
+    symbol: ^
+    category: 3
+    tileAsset: {fileID: 11400000, guid: 75120c55908377e4a834597a785b3b83, type: 2}
+    editorColor: {r: 0.88, g: 0.2, b: 0.22, a: 1}
+  - id: 4
+    displayName: Moneda
+    symbol: o
+    category: 4
+    tileAsset: {fileID: 11400000, guid: 9186f993e6f88564299b41c8974d8ed6, type: 2}
+    editorColor: {r: 1, g: 0.84, b: 0.12, a: 1}
+  - id: 5
+    displayName: Bloque
+    symbol: B
+    category: 1
+    tileAsset: {fileID: 11400000, guid: edd4750c2834ae44cab7aeee249273d0, type: 2}
+    editorColor: {r: 0.68, g: 0.36, b: 0.22, a: 1}
